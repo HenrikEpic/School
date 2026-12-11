@@ -8,13 +8,14 @@ bekreftelse = False
 
 #Funksjon for Lesing av CSV
 def Lesecsv():
-        #Global slik at den kan brukes utafor funksjoner, fordi global skjønner?!!
+        #Global slik at den kan brukes utafor funksjoner, fordi globalt
         global reader
         global elementer
         global gamlecsv
         #R for read siden vi skal bare lesee
         with open('Utstyr.csv', 'r', newline="", encoding="utf-8") as file:
             reader = csv.reader(file, delimiter=";")
+            #For en rar grunn så må elementer gå først ellers fungerer ikke det.
             elementer = list(reader)
             gamlecsv = list(reader)
 
@@ -54,7 +55,7 @@ while menyløkke == True:
 
     elif valg == 2:
         print("| Vising av innholdet |")
-        #Vis innholdet i datastrukturen på skjermen med tydelige feltnavn.
+    
         try:
             hvilkecsv = input("Hvilke csv fil du se på (nye eller gamle): ")
         except:
