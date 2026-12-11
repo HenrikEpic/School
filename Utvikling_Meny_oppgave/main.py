@@ -13,6 +13,7 @@ def Lesecsv():
         global elementer
         global gamlecsv
         #R for read siden vi skal bare lesee
+        #Utstyr er skrevet med stor U men det går bra, bare husk på det.
         with open('Utstyr.csv', 'r', newline="", encoding="utf-8") as file:
             reader = csv.reader(file, delimiter=";")
             #For en rar grunn så må elementer gå først ellers fungerer ikke det.
@@ -50,8 +51,7 @@ while menyløkke == True:
         Lesecsv()
         har_lest = True
 
-        #Oppgave
-        #Les hver datarad fra CSV filen og Legg feltene i struktur i minnet
+       
 
     elif valg == 2:
         print("| Vising av innholdet |")
@@ -61,7 +61,8 @@ while menyløkke == True:
         except:
             print("Prøv igjen, det var ikke en valg")
             hvilkecsv = input("Hvilke csv fil du se på (nye eller gamle): ")
-
+        #nye henter elemtenter variablen som tar den gamle og legger på de nye elemetnee, vises bare vis legger til element med valg 3
+        #Gamle viser det som var i Utstyr.csv
         if hvilkecsv == "nye" and lagret_element == True:
             csvfilen = elementer
         elif hvilkecsv == "gamle":
